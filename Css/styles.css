@@ -1,283 +1,44 @@
-
-@import url('https://fonts.googleapis.com/css2?family=IM+Fell+English&family=Special+Elite&display=swap');
-
 *, *::before, *::after {
-    box-sizing: border-box;
+  box-sizing: border-box;
+  font-family: Gotham Rounded;
 }
 
 body {
-    margin: 0;
-    min-height: 100vh;
-    background: #141310;
-    color: #c4bdae;
-    font-family: 'IM Fell English', Georgia, serif;
-}
-
-.header {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 25px 20px;
-}
-
-.Title {
-    color: #a99b83;
-    font-size: 58px;
-    font-weight: normal;
-    letter-spacing: 5px;
-    text-align: center;
-    margin-bottom: 24px;
-    text-shadow: 0 3px 12px #000;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+  background-color: #333;
 }
 
 .container {
-    width: 100%;
-    max-width: 850px;
-    min-height: 620px;
-    height: auto;
-    display: grid;
-    grid-template-rows: minmax(300px, auto) auto auto;
-    gap: 12px;
-    margin: 0 auto;
+  width: 800px;
+  max-width: 80%;
+  background-color: white;
+  padding: 10px;
+  border-radius: 5px;
+  box-shadow: 0 0 10px 2px;
 }
 
-.top-area {
-    position: relative;
-    min-width: 0;
-    min-height: 300px;
-    overflow: hidden;
-    background: #211f1b;
-    border: 8px solid #49443b;
-    box-shadow: 0 4px 15px #000;
+.btn-grid {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 10px;
+  margin-top: 20px;
 }
 
-#scene-image {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: brightness(0.72) contrast(1.12) saturate(0.7);
-    transition: opacity 0.4s ease;
+.btn {
+  background-color: hsl(200, 100%, 50%);
+  border: 1px solid hsl(200, 100%, 30%);
+  border-radius: 5px;
+  padding: 5px 10px;
+  color: white;
+  outline: none;
 }
 
-#scene-image.image-loading {
-    opacity: 0;
-}
-
-.top-area.image-fallback {
-    background:
-        radial-gradient(ellipse at center, #393126 0%, #211f1b 55%, #100f0d 100%);
-}
-
-.scene-overlay {
-    position: absolute;
-    left: 18px;
-    bottom: 15px;
-    z-index: 2;
-    color: #d0c2a8;
-    font-family: 'Special Elite', monospace;
-    font-size: 13px;
-    letter-spacing: 3px;
-    text-shadow: 0 2px 5px #000;
-}
-
-.image-vignette {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(
-        to bottom,
-        rgba(0, 0, 0, 0.12),
-        transparent 45%,
-        rgba(0, 0, 0, 0.65)
-    );
-}
-
-.middle-area {
-    width: 100%;
-    min-width: 0;
-    min-height: 180px;
-    height: auto;
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    background: #211f1b;
-    border: 8px solid #49443b;
-    box-shadow: 0 4px 15px #000;
-}
-
-#story-text {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    margin: 0;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-}
-
-.dialogue-box {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 0;
-    border: none;
-    background: transparent;
-    color: #c4bdae;
-    font-family: 'IM Fell English', Georgia, serif;
-    font-size: 17px;
-    line-height: 1.6;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-}
-
-.dialogue-entry {
-    display: flex;
-    flex-direction: column;
-    padding: 0;
-    border: none;
-    background: transparent;
-}
-
-.dialogue-entry.narrator {
-    color: #aaa18f;
-    font-style: italic;
-}
-
-.dialogue-entry.mara {
-    color: #d0c2a8;
-}
-
-.dialogue-entry.thought {
-    color: #968b7b;
-    font-style: italic;
-}
-
-.dialogue-entry.elise {
-    color: #d8b9a0;
-}
-
-.dialogue-entry.unknown {
-    color: #c77d70;
-}
-
-.dialogue-name {
-    display: block;
-    margin-bottom: 2px;
-    font-family: 'Special Elite', monospace;
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: #a99b83;
-}
-
-.dialogue-content {
-    display: block;
-    min-height: 1em;
-    overflow-wrap: anywhere;
-}
-
-#cursor {
-    display: inline;
-    color: #963c34;
-    animation: blink 0.8s infinite;
-}
-
-@keyframes blink {
-    50% {
-        opacity: 0;
-    }
-}
-
-.bottom-area {
-    min-width: 0;
-    min-height: 112px;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-}
-
-.bottom-box {
-    appearance: none;
-    -webkit-appearance: none;
-    border-radius: 0;
-    outline: none;
-    text-align: center;
-    background: #211f1b;
-    color: #c4bdae;
-    border: none;
-    box-shadow: inset 0 0 0 8px #49443b;
-    font-family: 'IM Fell English', Georgia, serif;
-    font-size: 17px;
-    letter-spacing: 1px;
-}
-
-.bottom-box:hover:not(:disabled) {
-    background: #38201e;
-    box-shadow: inset 0 0 0 8px #762e29;
-    color: #e5d2bd;
-}
-
-.bottom-box:active:not(:disabled) {
-    background: #4a211e;
-    color: #e5d2bd;
-}
-
-.bottom-box:focus-visible {
-    outline: 2px solid #a99b83;
-    outline-offset: 3px;
-}
-
-.bottom-box:disabled {
-    opacity: 0.4;
-    cursor: default;
-}
-
-@media (max-width: 600px) {
-    .header {
-        padding: 18px 12px;
-    }
-
-    .Title {
-        font-size: 36px;
-        margin-bottom: 18px;
-    }
-
-    .container {
-        min-height: 620px;
-        grid-template-rows: minmax(220px, auto) auto auto;
-        gap: 9px;
-    }
-
-    .top-area {
-        min-height: 220px;
-    }
-
-    .middle-area {
-        min-height: 160px;
-        padding: 10px;
-    }
-
-    .dialogue-box {
-        font-size: 15px;
-        gap: 10px;
-    }
-
-    .dialogue-name {
-        font-size: 10px;
-    }
-
-    .bottom-area {
-        gap: 9px;
-    }
-
-    .bottom-box {
-        font-size: 14px;
-        box-shadow: inset 0 0 0 5px #49443b;
-    }
-
-    .bottom-box:hover:not(:disabled) {
-        box-shadow: inset 0 0 0 5px #762e29;
-    }
+.btn:hover {
+  border-color: black;
 }
