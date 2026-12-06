@@ -9,63 +9,44 @@ function startGame() {
     showTextNode(1)
 }
 
-function showTextNode(textNodeIndex) {
+function showTextNode(id) {
     let textNode
 
     for (let i = 0; i < textNodes.length; i++) {
-        if (textNodes[i].id === textNodeIndex) {
+        if (textNodes[i].id === id) {
             textNode = textNodes[i]
         }
     }
 
     textElement.innerText = textNode.text
-
     optionButtonsElement.innerHTML = ''
 
     for (let i = 0; i < textNode.options.length; i++) {
         let option = textNode.options[i]
 
-        let showButton = true
+        let button = document.createElement('button')
+        button.innerText = option.text
+        button.classList.add('btn')
 
-        if (option.requiredState) {
-            if (!option.requiredState(state)) {
-                showButton = false
-            }
-        }
+        button.addEventListener('click', function() {
+            selectOption(option)
+        })
 
-        if (showButton) {
-            let button = document.createElement('button')
-
-            button.innerText = option.text
-            button.classList.add('btn')
-
-            button.option = option
-            button.addEventListener('click', handleOptionClick)
-
-            optionButtonsElement.appendChild(button)
-        }
+        optionButtonsElement.appendChild(button)
     }
 }
 
-function handleOptionClick() {
-    selectOption(this.option)
-}
-
 function selectOption(option) {
-    let nextTextNodeId = option.nextText
-
-    if (nextTextNodeId <= 0) {
+    if (option.nextText <= 0) {
         startGame()
         return
     }
 
     if (option.setState) {
-        for (let key in option.setState) {
-            state[key] = option.setState[key]
-        }
+        state.blueGoo = option.setState.blueGoo
     }
 
-    showTextNode(nextTextNodeId)
+    showTextNode(option.nextText)
 }
 
 const textNodes = [
@@ -83,6 +64,7 @@ const textNodes = [
                 nextText: 2
             }
         ]
-    },
+    }
 ]
+
 startGame()
